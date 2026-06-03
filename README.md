@@ -1,0 +1,68 @@
+# AccessPass – Smart Role & Permission Manager
+
+**AccessPass** is a reusable, efficient, and hierarchical role-based access control (RBAC) system implemented in Rust. It is designed to solve the problem of poorly implemented access logic in various applications, particularly those requiring time-based or hierarchical permissions.
+
+## Features
+
+- **Role Assignment**: Supports multiple roles including `Admin`, `Contributor`, and `Viewer`.
+- **Role Hierarchy**: Built-in logic where higher roles automatically inherit permissions of lower roles (e.g., `Admin` -> `Contributor` -> `Viewer`).
+- **Time-Based Permissions**: Grant roles with a specific expiration timestamp (Unix seconds) or permanently.
+- **Multi-Role Support**: Users can hold multiple roles simultaneously, each managed independently.
+- **Revocation**: Quick and secure revocation of specific roles by administrators.
+- **Library Ready**: Designed as a modular library that can be integrated into larger projects or smart contracts.
+
+## Project Structure
+
+- `src/lib.rs`: Core implementation of the `AccessPass` logic, roles, and permission handling.
+- `Cargo.toml`: Project configuration and dependencies.
+
+## Getting Started
+
+### Prerequisites
+
+- Rust (latest stable version)
+- Cargo
+
+### Installation
+
+Clone the repository and build the project:
+
+```bash
+cargo build
+```
+
+### Running Tests
+
+To verify the implementation and role logic:
+
+```bash
+cargo test
+```
+
+## Usage Example
+
+```rust
+use access_pass::{AccessPass, Role};
+
+fn main() {
+    // Initialize AccessPass with an admin
+    let mut manager = AccessPass::new("admin_user".to_string());
+
+    // Grant a contributor role to 'alice' that expires at timestamp 1717411200
+    manager.grant_role(
+        "admin_user", 
+        "alice".to_string(), 
+        Role::Contributor, 
+        Some(1717411200), 
+        1717400000
+    ).unwrap();
+
+    // Check if alice has 'Viewer' access (inherited from Contributor)
+    let has_access = manager.has_role("alice", Role::Viewer, 1717400000);
+    println!("Alice has viewer access: {}", has_access);
+}
+```
+
+## Why it Matters
+
+Access logic is often the weakest link in complex systems. **AccessPass** provides a standardized, tested, and hierarchical approach to permission management, reducing the risk of security vulnerabilities and code duplication.
