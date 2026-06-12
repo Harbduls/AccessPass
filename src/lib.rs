@@ -38,6 +38,7 @@ pub enum AccessError {
     Unauthorized,
     RoleNotFound,
     UserNotFound,
+    InvalidExpiry,
 }
 
 impl AccessPass {
