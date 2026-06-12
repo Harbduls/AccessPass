@@ -2,6 +2,10 @@
 
 **AccessPass** is a reusable, efficient, and hierarchical role-based access control (RBAC) system implemented in Rust. It is designed to solve the problem of poorly implemented access logic in various applications, particularly those requiring time-based or hierarchical permissions.
 
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![Rust Version](https://img.shields.io/badge/rust-1.75%2B-orange.svg)
+![Build Status](https://img.shields.io/badge/build-passing-green.svg)
+
 ## Features
 
 - **Role Assignment**: Supports multiple roles including `Admin`, `Contributor`, and `Viewer`.
