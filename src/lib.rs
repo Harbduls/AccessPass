@@ -89,6 +89,12 @@ impl AccessPass {
             return Err(AccessError::Unauthorized);
         }
 
+        if let Some(expiry) = expires_at {
+            if expiry <= current_time {
+                return Err(AccessError::InvalidExpiry);
+            }
+        }
+
         let permissions = self.user_roles.entry(user).or_insert(Vec::new());
         
         // Update if role already exists, or add new
