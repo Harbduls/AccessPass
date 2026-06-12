@@ -30,7 +30,6 @@ pub struct AccessPass {
     // Map of user identifier to their list of permissions
     user_roles: HashMap<String, Vec<Permission>>,
     // The initial owner
-    #[allow(dead_code)]
     owner: String,
 }
 
