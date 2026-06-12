@@ -62,11 +62,12 @@ cargo test
 ## Usage Example
 
 ```rust
-use access_pass::{AccessPass, Role};
+use access_pass::{AccessPass, Role, AccessError};
 
-fn main() {
+fn main() -> Result<(), AccessError> {
     // Initialize AccessPass with an admin
     let mut manager = AccessPass::new("admin_user".to_string());
+    let current_time = 1717400000;
 
     // Grant a contributor role to 'alice' that expires at timestamp 1717411200
     manager.grant_role(
@@ -74,12 +75,18 @@ fn main() {
         "alice".to_string(), 
         Role::Contributor, 
         Some(1717411200), 
-        1717400000
-    ).unwrap();
+        current_time
+    )?;
 
     // Check if alice has 'Viewer' access (inherited from Contributor)
-    let has_access = manager.has_role("alice", Role::Viewer, 1717400000);
-    println!("Alice has viewer access: {}", has_access);
+    let has_viewer_access = manager.has_role("alice", Role::Viewer, current_time);
+    println!("Alice has viewer access: {}", has_viewer_access); // true
+
+    // Get all active roles for alice
+    let roles = manager.get_active_roles("alice", current_time);
+    println!("Alice's active roles: {:?}", roles); // [Contributor]
+
+    Ok(())
 }
 ```
 
