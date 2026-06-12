@@ -90,6 +90,23 @@ fn main() -> Result<(), AccessError> {
 }
 ```
 
+## Roadmap
+
+- [ ] Serde support (serialization/deserialization)
+- [ ] Custom role hierarchies
+- [ ] Audit logging
+- [ ] Batch operations
+- [ ] WebAssembly support
+- [ ] Smart contract bindings (Solidity)
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request or open an issue for bug reports, feature requests, or improvements. See `ISSUES.md` for sample issues.
+
 ## Why it Matters
 
 Access logic is often the weakest link in complex systems. **AccessPass** provides a standardized, tested, and hierarchical approach to permission management, reducing the risk of security vulnerabilities and code duplication.
+
+## License
+
+This project is licensed under the MIT License.
