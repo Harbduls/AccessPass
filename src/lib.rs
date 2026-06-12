@@ -52,6 +52,8 @@ impl std::fmt::Display for AccessError {
     }
 }
 
+impl std::error::Error for AccessError {}
+
 impl AccessPass {
     pub fn new(owner: String) -> Self {
         let mut user_roles = HashMap::new();
