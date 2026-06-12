@@ -145,6 +145,11 @@ impl AccessPass {
             Vec::new()
         }
     }
+
+    /// Get the owner of the AccessPass instance
+    pub fn get_owner(&self) -> &str {
+        &self.owner
+    }
 }
 
 #[cfg(test)]
