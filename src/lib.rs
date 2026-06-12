@@ -8,7 +8,6 @@ pub enum Role {
 }
 
 impl Role {
-    /// Check if this role implies another role (Hierarchy).
     pub fn implies(&self, other: Role) -> bool {
         match (self, other) {
             (Role::Admin, _) => true,
@@ -23,13 +22,11 @@ impl Role {
 #[derive(Debug, Clone)]
 pub struct Permission {
     pub role: Role,
-    pub expires_at: Option<u64>, // Unix timestamp in seconds, None means permanent
+    pub expires_at: Option<u64>,
 }
 
 pub struct AccessPass {
-    // Map of user identifier to their list of permissions
     user_roles: HashMap<String, Vec<Permission>>,
-    // The initial owner
     owner: String,
 }
 
