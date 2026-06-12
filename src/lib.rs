@@ -236,4 +236,11 @@ mod tests {
         ap.revoke_role("admin", "user1", Role::Contributor, 0).unwrap();
         assert!(!ap.has_role("user1", Role::Contributor, 0));
     }
+
+    #[test]
+    fn test_invalid_expiry() {
+        let mut ap = AccessPass::new("admin".to_string());
+        let result = ap.grant_role("admin", "user1".to_string(), Role::Viewer, Some(0), 100);
+        assert_eq!(result, Err(AccessError::InvalidExpiry));
+    }
 }
