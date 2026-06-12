@@ -36,10 +36,19 @@ access_pass/
 
 ### Installation
 
-Clone the repository and build the project:
+Add AccessPass to your `Cargo.toml`:
+
+```toml
+[dependencies]
+access_pass = { git = "https://github.com/your-username/access_pass" }
+```
+
+Or clone the repository and build locally:
 
 ```bash
-cargo build
+git clone https://github.com/your-username/access_pass.git
+cd access_pass
+cargo build --release
 ```
 
 ### Running Tests
