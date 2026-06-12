@@ -18,8 +18,14 @@
 
 ## Project Structure
 
-- `src/lib.rs`: Core implementation of the `AccessPass` logic, roles, and permission handling.
-- `Cargo.toml`: Project configuration and dependencies.
+```
+access_pass/
+├── src/
+│   └── lib.rs       # Core implementation
+├── Cargo.toml       # Project configuration
+├── README.md        # This file
+└── ISSUES.md        # Sample GitHub issues for the project
+```
 
 ## Getting Started
 
