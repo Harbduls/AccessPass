@@ -54,7 +54,6 @@ impl std::error::Error for AccessError {}
 impl AccessPass {
     pub fn new(owner: String) -> Self {
         let mut user_roles = HashMap::new();
-        // Owner starts with permanent Admin role
         user_roles.insert(
             owner.clone(),
             vec![Permission {
@@ -66,13 +65,10 @@ impl AccessPass {
         Self { user_roles, owner }
     }
 
-    /// Checks if a user has any of the required roles.
     pub fn has_any_role(&self, user: &str, roles: &[Role], current_time: u64) -> bool {
         roles.iter().any(|&role| self.has_role(user, role, current_time))
     }
 
-    /// Grant a role to a user.
-    /// If role already exists, its expiration is updated.
     pub fn grant_role(
         &mut self,
         caller: &str,
@@ -81,7 +77,6 @@ impl AccessPass {
         expires_at: Option<u64>,
         current_time: u64,
     ) -> Result<(), AccessError> {
-        // Only Admin can grant roles
         if !self.has_role(caller, Role::Admin, current_time) {
             return Err(AccessError::Unauthorized);
         }
@@ -94,7 +89,6 @@ impl AccessPass {
 
         let permissions = self.user_roles.entry(user).or_insert(Vec::new());
         
-        // Update if role already exists, or add new
         if let Some(perm) = permissions.iter_mut().find(|p| p.role == role) {
             perm.expires_at = expires_at;
         } else {
@@ -104,7 +98,6 @@ impl AccessPass {
         Ok(())
     }
 
-    /// Revoke a role from a user.
     pub fn revoke_role(
         &mut self,
         caller: &str,
@@ -112,7 +105,6 @@ impl AccessPass {
         role: Role,
         current_time: u64,
     ) -> Result<(), AccessError> {
-        // Only Admin can revoke roles
         if !self.has_role(caller, Role::Admin, current_time) {
             return Err(AccessError::Unauthorized);
         }
@@ -130,7 +122,6 @@ impl AccessPass {
         }
     }
 
-    /// Check if a user has a specific role (or higher) at a given timestamp.
     pub fn has_role(&self, user: &str, role: Role, current_time: u64) -> bool {
         if let Some(permissions) = self.user_roles.get(user) {
             permissions.iter().any(|p| {
@@ -147,7 +138,6 @@ impl AccessPass {
         }
     }
 
-    /// Get all active roles for a user at a given timestamp.
     pub fn get_active_roles(&self, user: &str, current_time: u64) -> Vec<Role> {
         if let Some(permissions) = self.user_roles.get(user) {
             permissions
@@ -163,7 +153,6 @@ impl AccessPass {
         }
     }
 
-    /// Get the owner of the AccessPass instance
     pub fn get_owner(&self) -> &str {
         &self.owner
     }
@@ -218,7 +207,6 @@ mod tests {
     #[test]
     fn test_role_hierarchy() {
         let ap = AccessPass::new("admin".to_string());
-        // Admin should have Contributor and Viewer roles
         assert!(ap.has_role("admin", Role::Admin, 0));
         assert!(ap.has_role("admin", Role::Contributor, 0));
         assert!(ap.has_role("admin", Role::Viewer, 0));
