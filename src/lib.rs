@@ -41,6 +41,17 @@ pub enum AccessError {
     InvalidExpiry,
 }
 
+impl std::fmt::Display for AccessError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            AccessError::Unauthorized => write!(f, "Unauthorized: caller lacks required permissions"),
+            AccessError::RoleNotFound => write!(f, "Role not found for user"),
+            AccessError::UserNotFound => write!(f, "User not found"),
+            AccessError::InvalidExpiry => write!(f, "Invalid expiration timestamp"),
+        }
+    }
+}
+
 impl AccessPass {
     pub fn new(owner: String) -> Self {
         let mut user_roles = HashMap::new();
