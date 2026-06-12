@@ -31,7 +31,7 @@ access_pass/
 
 ### Prerequisites
 
-- Rust (latest stable version)
+- Rust 1.75+ (latest stable version recommended)
 - Cargo
 
 ### Installation
