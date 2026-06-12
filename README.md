@@ -53,7 +53,7 @@ cargo build --release
 
 ### Running Tests
 
-To verify the implementation and role logic:
+To verify the implementation:
 
 ```bash
 cargo test
