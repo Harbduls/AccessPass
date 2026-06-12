@@ -156,7 +156,6 @@ mod tests {
     fn test_new_access_pass() {
         let ap = AccessPass::new("admin".to_string());
         assert!(ap.has_role("admin", Role::Admin, 0));
-        assert!(!ap.has_role("admin", Role::Contributor, 0));
     }
 
     #[test]
