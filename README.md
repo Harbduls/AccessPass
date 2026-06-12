@@ -14,6 +14,7 @@
 - **Multi-Role Support**: Users can hold multiple roles simultaneously, each managed independently.
 - **Revocation**: Quick and secure revocation of specific roles by administrators.
 - **Library Ready**: Designed as a modular library that can be integrated into larger projects or smart contracts.
+- **Error Handling**: Comprehensive error types with meaningful messages.
 
 ## Project Structure
 
